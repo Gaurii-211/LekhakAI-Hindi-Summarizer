@@ -32,7 +32,7 @@ summarizer_model = None
 summarizer_tokenizer = None
 
 # Model paths - pointing to actual model subdirectories
-SUMMARIZER_PATH = os.path.join("models", "summarizer", "hindi-gov-summarizer")
+SUMMARIZER_PATH = "Gauriigg/hindi-summarizer"
 
 # Device configuration
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -47,8 +47,6 @@ def load_models():
     # Load Summarizer
     try:
         logger.info(f"Loading summarizer model from {SUMMARIZER_PATH}...")
-        if not os.path.exists(SUMMARIZER_PATH):
-            raise FileNotFoundError(f"Summarizer model not found at {SUMMARIZER_PATH}. Please ensure the model is extracted in the correct directory.")
         
         # Use slow tokenizer to avoid fast tokenizer compatibility issues
         logger.info("Loading summarizer tokenizer (using slow tokenizer for compatibility)...")
@@ -72,8 +70,9 @@ def load_models():
         # Load model (without low_cpu_mem_usage to avoid accelerate dependency)
         summarizer_model = AutoModelForSeq2SeqLM.from_pretrained(
             SUMMARIZER_PATH,
-            trust_remote_code=False,
-            torch_dtype=torch.float32
+            torch_dtype=torch.float32,
+            resume_download=True,
+            low_cpu_mem_usage=True
         )
         
         logger.info("  ✅ Model weights loaded from disk!")

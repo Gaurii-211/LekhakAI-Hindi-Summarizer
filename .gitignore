@@ -1,16 +1,56 @@
+# =========================
 # Python
+# =========================
 venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Models (large files)
+# =========================
+# Machine Learning Models (VERY IMPORTANT)
+# =========================
 models/
+backend/models/
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.safetensors
 
-# Node
+# =========================
+# Hugging Face cache (optional but recommended)
+# =========================
+.cache/
+huggingface/
+
+# =========================
+# Node / Frontend
+# =========================
 node_modules/
+dist/
+build/
 
+# =========================
 # Environment variables
+# =========================
 .env
+.env.local
+.env.production
 
-# OS
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# OS files
+# =========================
 .DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
